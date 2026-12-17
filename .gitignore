@@ -12,3 +12,4 @@ models/*_openvino_model/
 datasets/
 *.tmp
 yolo*.pt
+.claude/
