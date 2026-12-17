@@ -1,8 +1,8 @@
 #  PPE Guard -- Real time PPE Compliance Detection
 
-Computer vision system that watches construction-site / factory cameras, checks every worker for the
-required personal protective equipment (hard hat, hi-vis vest, gloves, goggles, mask, boots) and raises
-**debounced real-time alerts** (in-app, e-mail, Slack, Telegram, webhook) with snapshots, an incident log
+Computer vision system that watches construction site, factory cameras, checks every worker for the
+required personal protective equipment (hard hat, hi vis vest, gloves, goggles, mask, boots) and raises
+**debounced real time alerts** (in app, e mail, Slack, Telegram, webhook) with snapshots, an incident log
 and a compliance analytics dashboard.
 
 Built with **YOLO11 (Ultralytics) + ByteTrack + Streamlit + SQLite**.
@@ -13,14 +13,14 @@ Built with **YOLO11 (Ultralytics) + ByteTrack + Streamlit + SQLite**.
 
 | Area | What you get |
 |---|---|
-| **Detection** | YOLO11 PPE detector; works with any PPE model — class names like `Hardhat`, `NO-Hardhat`, `helmet`, `no_helmet`, `head`, `Safety Vest` are normalised automatically |
-| **Compliance logic** | PPE boxes are matched to each worker's *body region* (helmet ↔ head, vest ↔ torso, boots ↔ feet), so a helmet held in a hand doesn't count and one helmet can't cover two workers. Explicit "no-helmet" detections override weak positives. Far away workers are marked *too far to judge* instead of producing false alarms |
+| **Detection** | YOLO11 PPE detector; works with any PPE model, class names like `Hardhat`, `NO-Hardhat`, `helmet`, `no_helmet`, `head`, `Safety Vest` are normalised automatically |
+| **Compliance logic** | PPE boxes are matched to each worker's *body region* (helmet ↔ head, vest ↔ torso, boots ↔ feet), so a helmet held in a hand does not count and one helmet cannot cover two workers. Explicit "no helmet" detections override weak positives. Far away workers are marked *too far to judge* instead of producing false alarms |
 | **Tracking** | ByteTrack gives each worker a persistent ID (`T12`) across frames |
-| **Alerting** | A violation must persist for N seconds (gap-tolerant) before alerting; per-worker cooldown; global rate limit. One worker without a helmet = **one** alert, not thousands |
-| **Notifications** | E-mail (SMTP + snapshot attachment), Slack, Telegram (photo), generic JSON webhook — async with retries |
-| **Sources** | Configured cameras, webcam index, RTSP/HTTP streams (auto-reconnect, low-latency reader), video files, **browser webcam via WebRTC** (works on remote deployments), image/video uploads |
-| **UI** | Live Monitor · Analyze Media (batch images, full video → annotated MP4 + CSV) · Dashboard (trends, compliance rate, heat-map) · Incident log (filter, acknowledge, export, snapshots) · Settings (rules, alerts, cameras, notification tests, model info) |
-| **Ops** | Headless 24/7 monitor service, YAML config + env overrides, secrets only via env, rotating logs, data retention, Docker + compose with health-check, unit tests |
+| **Alerting** | A violation must persist for N seconds (gap tolerant) before alerting; per worker cooldown; global rate limit. One worker without a helmet, **one** alert, not thousands |
+| **Notifications** | E mail (SMTP + snapshot attachment), Slack, Telegram (photo), generic JSON webhook — async with retries |
+| **Sources** | Configured cameras, webcam index, RTSP/HTTP streams (auto reconnect, low latency reader), video files, **browser webcam via WebRTC** (works on remote deployments), image/video uploads |
+| **UI** | Live Monitor · Analyze Media (batch images, full video → annotated MP4 + CSV) · Dashboard (trends, compliance rate, heat map) · Incident log (filter, acknowledge, export, snapshots) · Settings (rules, alerts, cameras, notification tests, model info) |
+| **Ops** | Headless 24/7 monitor service, YAML config + env overrides, secrets only via env, rotating logs, data retention, Docker + compose with health check, unit tests |
 
 ## Architecture
 
