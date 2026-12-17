@@ -13,3 +13,4 @@ datasets/
 *.tmp
 yolo*.pt
 .claude/
+docs/INTERVIEW_GUIDE.md

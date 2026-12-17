@@ -1,12 +1,4 @@
-"""Canonical PPE taxonomy and normalisation of arbitrary model class names.
-
-Public PPE datasets use very different label names ("Hardhat", "NO-Hardhat",
-"helmet", "no_helmet", "head", "Safety Vest", ...). Everything downstream works
-on a small canonical vocabulary so any reasonable PPE model can be dropped in.
-"""
-
 from __future__ import annotations
-
 import re
 from dataclasses import dataclass
 

@@ -1,17 +1,8 @@
-"""Video sources with background capture and automatic reconnection.
-
-For live sources (webcam / RTSP / HTTP) a reader thread keeps only the newest
-frame, so slow inference never builds up latency. Files are read sequentially
-so no frames are skipped when analysing a recording.
-"""
-
 from __future__ import annotations
-
 import logging
 import threading
 import time
 from pathlib import Path
-
 import cv2
 import numpy as np
 

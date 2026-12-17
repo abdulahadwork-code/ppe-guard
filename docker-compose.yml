@@ -1,6 +1,3 @@
-# Two services sharing one database:
-#   ui       - Streamlit dashboard (http://localhost:8501)
-#   monitor  - headless 24/7 processing of every enabled camera in config/settings.yaml
 services:
   ui:
     build: .

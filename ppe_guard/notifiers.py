@@ -1,11 +1,4 @@
-"""Outbound alert channels: e-mail (SMTP), Slack, generic webhook, Telegram.
-
-Notifications are sent from a small thread pool so a slow SMTP server never
-stalls video processing. Each send is retried with exponential backoff.
-"""
-
 from __future__ import annotations
-
 import base64
 import logging
 import smtplib

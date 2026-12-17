@@ -1,24 +1,8 @@
-"""Application configuration.
-
-Settings are layered (highest priority first):
-    1. Values passed explicitly to ``Settings(...)``
-    2. Environment variables, prefixed ``PPE_`` with ``__`` as nested delimiter
-       e.g. ``PPE_MODEL__CONFIDENCE=0.4`` or ``PPE_NOTIFY__SMTP_PASSWORD=...``
-    3. A ``.env`` file in the working directory
-    4. The YAML file at ``$PPE_CONFIG`` (default ``config/settings.yaml``)
-    5. Defaults defined below
-
-Secrets (passwords, tokens, webhook URLs) are never written back to YAML by
-``save_settings`` - they belong in the environment / secret manager.
-"""
-
 from __future__ import annotations
-
 import os
 import threading
 from pathlib import Path
 from typing import Any
-
 import yaml
 from pydantic import BaseModel, Field, SecretStr, field_validator
 from pydantic_settings import (
@@ -27,7 +11,6 @@ from pydantic_settings import (
     SettingsConfigDict,
     YamlConfigSettingsSource,
 )
-
 from ppe_guard.classes import PPE_ITEMS
 
 DEFAULT_CONFIG_PATH = Path(os.environ.get("PPE_CONFIG", "config/settings.yaml"))
@@ -39,7 +22,6 @@ SECRET_FIELDS = {
     "telegram_bot_token",
 }
 
-
 class ModelSettings(BaseModel):
     weights: str = Field("models/ppe_best.pt", description="Path to PPE detection weights (.pt/.onnx/OpenVINO dir)")
     fallback_weights: str = Field("yolo11n.pt", description="Used when `weights` is missing (person-only demo mode)")
@@ -48,7 +30,6 @@ class ModelSettings(BaseModel):
     imgsz: int = Field(640, ge=160, le=1920)
     device: str = Field("auto", description="auto | cpu | cuda | cuda:0 | mps")
     half: bool = Field(False, description="FP16 inference (CUDA only)")
-
 
 class ComplianceSettings(BaseModel):
     required_ppe: list[str] = Field(default_factory=lambda: ["helmet", "vest"])
@@ -70,7 +51,6 @@ class ComplianceSettings(BaseModel):
             raise ValueError(f"Unknown PPE items {unknown}; valid: {sorted(PPE_ITEMS)}")
         return list(dict.fromkeys(v))
 
-
 class AlertSettings(BaseModel):
     enabled: bool = True
     persistence_seconds: float = Field(
@@ -81,7 +61,6 @@ class AlertSettings(BaseModel):
     max_alerts_per_minute: int = Field(30, ge=1, description="Global rate limit for outbound notifications")
     save_snapshots: bool = True
     sound: bool = True
-
 
 class NotifySettings(BaseModel):
     email_enabled: bool = False
@@ -106,7 +85,6 @@ class NotifySettings(BaseModel):
     timeout_seconds: float = 10.0
     max_retries: int = 3
 
-
 class CameraConfig(BaseModel):
     name: str
     source: str = Field(..., description="Webcam index ('0'), video file path, or rtsp/http URL")
@@ -118,8 +96,7 @@ class CameraConfig(BaseModel):
     @classmethod
     def _coerce_source(cls, v: Any) -> str:
         return str(v)
-
-
+    
 class StreamSettings(BaseModel):
     cameras: list[CameraConfig] = Field(
         default_factory=lambda: [CameraConfig(name="Webcam", source="0", zone="Demo", enabled=False)]
@@ -128,7 +105,6 @@ class StreamSettings(BaseModel):
     max_display_fps: float = Field(15, gt=0)
     reconnect_delay_seconds: float = Field(3, ge=0.5)
     stats_flush_seconds: float = Field(10, ge=1)
-
 
 class StorageSettings(BaseModel):
     data_dir: Path = Path("data")
@@ -145,7 +121,6 @@ class StorageSettings(BaseModel):
     @property
     def log_dir(self) -> Path:
         return self.data_dir / "logs"
-
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(

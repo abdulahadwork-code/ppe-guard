@@ -1,20 +1,14 @@
-"""Factories and logging setup shared by the Streamlit app and the headless monitor."""
-
 from __future__ import annotations
-
 import logging
 import logging.handlers
 import sys
 from pathlib import Path
-
 from ppe_guard.config import Settings
 from ppe_guard.detector import YoloDetector
 from ppe_guard.notifiers import NotificationDispatcher
 from ppe_guard.storage import IncidentStore
 
 _configured = False
-
-
 def setup_logging(settings: Settings) -> None:
     global _configured
     if _configured:

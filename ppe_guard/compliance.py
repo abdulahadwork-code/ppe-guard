@@ -1,36 +1,16 @@
-"""Associate PPE detections with workers and decide per-worker compliance.
-
-Each worker (person box) is split into body regions. A PPE detection is assigned
-to the single worker whose matching region covers the largest fraction of the
-PPE box, so one hard hat can't satisfy two overlapping workers.
-
-Per required item a worker is:
-    ok          - the item was detected on them
-    missing     - an explicit "no_<item>" detection, or (when the model can see
-                  the item and ``missing_is_violation``) nothing was detected
-    unknown     - worker too small to judge, or absence isn't evidence
-    unsupported - the loaded model has no classes for this item
-"""
-
 from __future__ import annotations
-
 from dataclasses import dataclass, field
-
 from ppe_guard.classes import DISPLAY_NAMES, PPE_ITEMS
 from ppe_guard.detector import Detection
 
 OK, MISSING, UNKNOWN, UNSUPPORTED = "ok", "missing", "unknown", "unsupported"
 
 Box = tuple[float, float, float, float]
-
-
 @dataclass
 class ItemStatus:
     item: str
     status: str
     confidence: float | None = None
-
-
 @dataclass
 class Subject:
     subject_id: str
@@ -58,7 +38,6 @@ class Subject:
     def violation_text(self) -> str:
         return ", ".join(f"No {DISPLAY_NAMES.get(v, v).lower()}" for v in self.violations)
 
-
 def body_region(person: Box, region: str) -> Box:
     x1, y1, x2, y2 = person
     w, h = x2 - x1, y2 - y1
@@ -81,7 +60,6 @@ def coverage(item: Box, region: Box) -> float:
     inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
     area = max(0.0, item[2] - item[0]) * max(0.0, item[3] - item[1])
     return inter / area if area > 0 else 0.0
-
 
 class ComplianceEngine:
     def __init__(
@@ -168,7 +146,6 @@ class ComplianceEngine:
         if pos is not None:
             return ItemStatus(item, OK, pos)
         return ItemStatus(item, self._absent_status(item))
-
 
 @dataclass
 class FrameSummary:

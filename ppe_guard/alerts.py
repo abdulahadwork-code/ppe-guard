@@ -1,27 +1,9 @@
-"""Turn per-frame violations into debounced, de-duplicated alerts.
-
-A single noisy frame must not page a supervisor, and a worker standing without
-a hard hat for ten minutes must not produce 9,000 alerts. For every
-(worker, violation) pair we track when it was first and last seen:
-
-* it fires once it has persisted for ``persistence_seconds`` (gaps shorter
-  than ``gap_tolerance_seconds`` don't reset the timer), then
-* it won't fire again for that pair until ``cooldown_seconds`` have passed.
-
-Untracked subjects (single images) can't be followed over time, so
-``immediate=True`` fires on the first observation.
-"""
-
 from __future__ import annotations
-
 import time
 from collections import deque
 from dataclasses import dataclass
 from typing import Callable
-
 from ppe_guard.compliance import Subject
-
-
 @dataclass
 class _ViolationState:
     first_seen: float

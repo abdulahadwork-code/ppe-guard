@@ -1,12 +1,4 @@
-"""SQLite persistence for incidents and aggregated compliance statistics.
-
-SQLite in WAL mode supports one writer plus many concurrent readers, which fits
-this app: monitoring threads write, dashboard pages read. A new connection is
-opened per operation so the store is safe to share across threads.
-"""
-
 from __future__ import annotations
-
 import contextlib
 import logging
 import sqlite3

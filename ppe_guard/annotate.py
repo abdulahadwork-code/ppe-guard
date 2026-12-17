@@ -1,10 +1,6 @@
-"""Frame annotation (OpenCV, BGR)."""
-
 from __future__ import annotations
-
 import cv2
 import numpy as np
-
 from ppe_guard.classes import DISPLAY_NAMES
 from ppe_guard.compliance import FrameSummary, Subject
 from ppe_guard.detector import Detection

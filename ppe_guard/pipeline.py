@@ -1,14 +1,9 @@
-"""Per-stream processing: detect -> evaluate compliance -> debounce alerts -> persist/notify -> annotate."""
-
 from __future__ import annotations
-
 import logging
 import time
 from dataclasses import dataclass, field
 from typing import Callable
-
 import numpy as np
-
 from ppe_guard import annotate
 from ppe_guard.alerts import AlertManager
 from ppe_guard.classes import model_capabilities

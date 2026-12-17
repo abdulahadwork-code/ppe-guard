@@ -1,6 +1,6 @@
-# 🦺 PPE Guard — Real-time PPE Compliance Detection
+#  PPE Guard — Real-time PPE Compliance Detection
 
-Computer-vision system that watches construction-site / factory cameras, checks every worker for the
+Computer vision system that watches construction-site / factory cameras, checks every worker for the
 required personal protective equipment (hard hat, hi-vis vest, gloves, goggles, mask, boots) and raises
 **debounced real-time alerts** (in-app, e-mail, Slack, Telegram, webhook) with snapshots, an incident log
 and a compliance analytics dashboard.
@@ -14,7 +14,7 @@ Built with **YOLO11 (Ultralytics) + ByteTrack + Streamlit + SQLite**.
 | Area | What you get |
 |---|---|
 | **Detection** | YOLO11 PPE detector; works with any PPE model — class names like `Hardhat`, `NO-Hardhat`, `helmet`, `no_helmet`, `head`, `Safety Vest` are normalised automatically |
-| **Compliance logic** | PPE boxes are matched to each worker's *body region* (helmet ↔ head, vest ↔ torso, boots ↔ feet), so a helmet held in a hand doesn't count and one helmet can't cover two workers. Explicit "no-helmet" detections override weak positives. Far-away workers are marked *too far to judge* instead of producing false alarms |
+| **Compliance logic** | PPE boxes are matched to each worker's *body region* (helmet ↔ head, vest ↔ torso, boots ↔ feet), so a helmet held in a hand doesn't count and one helmet can't cover two workers. Explicit "no-helmet" detections override weak positives. Far away workers are marked *too far to judge* instead of producing false alarms |
 | **Tracking** | ByteTrack gives each worker a persistent ID (`T12`) across frames |
 | **Alerting** | A violation must persist for N seconds (gap-tolerant) before alerting; per-worker cooldown; global rate limit. One worker without a helmet = **one** alert, not thousands |
 | **Notifications** | E-mail (SMTP + snapshot attachment), Slack, Telegram (photo), generic JSON webhook — async with retries |
@@ -37,13 +37,13 @@ ppe_guard/        core library (no Streamlit dependency)
   config.py       typed settings (YAML + env, secrets never persisted)
   classes.py      canonical PPE taxonomy + label normalisation
   detector.py     YOLO wrapper (thread-safe, tracking, demo fallback)
-  compliance.py   worker ↔ PPE association, per-item status
+  compliance.py   worker ↔ PPE association, per item status
   alerts.py       debounce / cooldown / rate limit
   notifiers.py    email, Slack, Telegram, webhook
   storage.py      SQLite incidents + compliance stats
-  pipeline.py     FrameProcessor: the per-frame pipeline
+  pipeline.py     FrameProcessor: the per frame pipeline
   video.py        threaded capture with reconnect
-  monitor.py      headless multi-camera service
+  monitor.py      headless multi camera service
 ui/               Streamlit pages + shared components
 scripts/train.py  train / fine-tune and install the model
 tests/            pytest suite (logic is tested without a GPU or model)
@@ -89,7 +89,7 @@ upload `colab/PPE_Guard_Train.ipynb` to Colab, select a T4 GPU, run the cells an
 `colab/ppe-guard-colab.zip` when asked. Put the downloaded `ppe_best.pt` in `models/`.
 
 **Current model:** YOLO11n, 100 epochs on Colab — mAP50 0.768, mAP50-95 0.547; end-to-end it catches
-~90% of violations with ~85% of alerts being real. Details in [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md).
+~90% of violations with ~85% of alerts being real.
 
 **Run in VS Code:** open the folder, select the `.venv` interpreter, then *Run and Debug →
 "Run PPE Guard (Streamlit app)"* (F5).
@@ -97,7 +97,7 @@ upload `colab/PPE_Guard_Train.ipynb` to Colab, select a T4 GPU, run the cells an
 *Faster CPU inference:* `python scripts/train.py ... --export openvino` (or `onnx`) and point
 *Settings → Model weights* at the exported model. Raise *Process every Nth frame* on slow machines.
 
-**Your own data:** any YOLO-format dataset works (`--data path/to/data.yaml`); label names are normalised,
+**Your own data:** any YOLO format dataset works (`--data path/to/data.yaml`); label names are normalised,
 e.g. Roboflow's *Construction Site Safety* (`Hardhat`, `NO-Hardhat`, `Safety Vest`…) works unchanged.
 
 ## Configuration
@@ -156,4 +156,4 @@ the end-to-end pipeline (with a scripted detector), storage and config round-tri
 * Browser-webcam mode over the internet may need a TURN server behind strict NATs (edit `rtc_configuration`
   in `ui/pages/live.py`).
 * Put the UI behind authentication (reverse proxy / SSO) before exposing it beyond your network.
-* PPE detection is a safety *aid*: it doesn't replace supervisors or site safety procedures.
+* PPE detection is a safety *aid*: it does not replace supervisors or site safety procedures.

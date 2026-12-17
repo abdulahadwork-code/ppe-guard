@@ -1,29 +1,15 @@
-"""Headless 24/7 monitoring service.
-
-Runs every enabled camera from the config in its own thread, writes incidents
-and stats to the shared database and sends notifications. The Streamlit
-dashboard reads the same database, so monitoring keeps going when nobody has
-the UI open.
-
-    python -m ppe_guard.monitor            # all enabled cameras
-    python -m ppe_guard.monitor --camera "Gate A"
-"""
-
 from __future__ import annotations
-
 import argparse
 import logging
 import signal
 import threading
 import time
-
 from ppe_guard.config import CameraConfig, Settings, load_settings
 from ppe_guard.pipeline import FrameProcessor
 from ppe_guard.services import build_detector, build_dispatcher, build_store, setup_logging
 from ppe_guard.video import VideoSource
 
 log = logging.getLogger("ppe_guard.monitor")
-
 
 def run_camera(cam: CameraConfig, settings: Settings, store, dispatcher, stop: threading.Event) -> None:
     detector = build_detector(settings)  # one model per stream: tracker state is per instance

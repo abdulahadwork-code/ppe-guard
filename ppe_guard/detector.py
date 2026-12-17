@@ -1,22 +1,15 @@
-"""YOLO-based object detector with PPE label normalisation and optional tracking."""
-
 from __future__ import annotations
-
 import logging
 import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Protocol
-
 import numpy as np
-
 from ppe_guard.classes import CanonicalLabel, model_capabilities, normalize_label, supported_items
 from ppe_guard.config import ModelSettings
 
 log = logging.getLogger(__name__)
-
-
 @dataclass
 class Detection:
     bbox: tuple[float, float, float, float]  # x1, y1, x2, y2 in pixels
