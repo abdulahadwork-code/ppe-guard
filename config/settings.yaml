@@ -1,0 +1,59 @@
+# PPE Guard configuration. Edit here or in the app's Settings page.
+# Any value can be overridden by env vars: PPE_<SECTION>__<KEY>, e.g. PPE_MODEL__CONFIDENCE=0.4
+# Secrets (SMTP password, Slack/webhook URLs, Telegram token) belong in .env - never here.
+site_name: Construction Site
+log_level: INFO
+model:
+  weights: models/ppe_best.pt     # produced by scripts/train.py / the Colab notebook
+  fallback_weights: yolo11n.pt    # person-only demo mode when weights are missing
+  confidence: 0.35
+  iou: 0.5
+  imgsz: 640
+  device: auto
+  half: false
+compliance:
+  required_ppe: [helmet, vest]
+  min_overlap: 0.3
+  missing_is_violation: true
+  min_person_height_px: 100       # tuned on the validation set (see docs/INTERVIEW_GUIDE.md)
+alerts:
+  enabled: true
+  persistence_seconds: 1.5
+  gap_tolerance_seconds: 1.0
+  cooldown_seconds: 60
+  max_alerts_per_minute: 30
+  save_snapshots: true
+  sound: true
+notify:
+  email_enabled: false
+  smtp_host: ''
+  smtp_port: 587
+  smtp_use_tls: true
+  smtp_user: ''
+  email_from: ''
+  email_to: []
+  slack_enabled: false
+  webhook_enabled: false
+  telegram_enabled: false
+  telegram_chat_id: ''
+  timeout_seconds: 10.0
+  max_retries: 3
+streams:
+  cameras:
+    - name: Webcam
+      source: '0'
+      zone: Demo
+      enabled: false
+      required_ppe: null
+    # - name: Gate A
+    #   source: rtsp://user:pass@192.168.1.20:554/stream1
+    #   zone: Entrance
+    #   enabled: true
+    #   required_ppe: [helmet, vest, boots]
+  process_every_n_frames: 1
+  max_display_fps: 15
+  reconnect_delay_seconds: 3
+  stats_flush_seconds: 10
+storage:
+  data_dir: data
+  retention_days: 30

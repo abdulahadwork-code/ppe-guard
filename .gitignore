@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/
+runs/
+models/*.pt
+!models/ppe_best.pt
+models/*.onnx
+models/*_openvino_model/
+datasets/
+*.tmp
+yolo*.pt

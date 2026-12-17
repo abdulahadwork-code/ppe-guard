@@ -1,0 +1,27 @@
+# Two services sharing one database:
+#   ui       - Streamlit dashboard (http://localhost:8501)
+#   monitor  - headless 24/7 processing of every enabled camera in config/settings.yaml
+services:
+  ui:
+    build: .
+    image: ppe-guard:latest
+    ports: ["8501:8501"]
+    env_file: [.env]
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./config:/app/config
+    restart: unless-stopped
+
+  monitor:
+    image: ppe-guard:latest
+    depends_on: [ui]
+    command: ["python", "-m", "ppe_guard.monitor"]
+    env_file: [.env]
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./config:/app/config
+    restart: unless-stopped
+    # For a USB webcam on Linux:
+    # devices: ["/dev/video0:/dev/video0"]
