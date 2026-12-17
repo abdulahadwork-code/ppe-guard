@@ -107,10 +107,10 @@ e.g. Roboflow's *Construction Site Safety* (`Hardhat`, `NO-Hardhat`, `Safety Ves
 
 | Secret | Env var |
 |---|---|
-| SMTP password | `PPE_NOTIFY__SMTP_PASSWORD` |
-| Slack webhook | `PPE_NOTIFY__SLACK_WEBHOOK_URL` |
-| Generic webhook | `PPE_NOTIFY__WEBHOOK_URL` |
-| Telegram bot token | `PPE_NOTIFY__TELEGRAM_BOT_TOKEN` |
+| SMTP password | `SMTP PASSWORD` |
+| Slack webhook | `SLACK WEBHOOK URL` |
+| Generic webhook | `WEBHOOK URL` |
+| Telegram bot token | `TELEGRAM BOT TOKEN` |
 
 Key tuning knobs:
 
