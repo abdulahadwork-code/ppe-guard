@@ -1,4 +1,4 @@
-#  PPE Guard — Real-time PPE Compliance Detection
+#  PPE Guard -- Real time PPE Compliance Detection
 
 Computer vision system that watches construction-site / factory cameras, checks every worker for the
 required personal protective equipment (hard hat, hi-vis vest, gloves, goggles, mask, boots) and raises
